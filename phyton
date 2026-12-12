@@ -1,0 +1,615 @@
+سوال1:برنامه ای با استفاده از کلاس لیست پیوندی  با 7 مقدار بنویسید
+ class Node:
+    def init(self, data):
+        self.data = data
+        self.next = None
+
+
+class LinkedList:
+    def init(self):
+        self.head = None
+
+    def append(self, data):
+        new_node = Node(data)
+        if not self.head:
+            self.head = new_node
+            return
+        last = self.head
+        while last.next:
+            last = last.next
+        last.next = new_node
+
+    def display(self):
+        current = self.head
+        while current:
+            print(current.data, end=" -> ")
+            current = current.next
+        print("None")
+
+
+# برنامه اصلی
+ll = LinkedList()
+for i in range(1, 8):
+    ll.append(i)
+
+ll.display()
+# خروجی: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> None
+
+سوال 2 :متد زیر را به لیست پیوندی اضافه کنید.
+def del_all(self):
+
+def del_all(self):
+    """حذف تمام گره‌های لیست پیوندی"""
+    current = self.head
+    while current:
+        next_node = current.next
+        current.next = None  # آزادسازی مرجع
+        current = next_node
+    self.head = None
+
+سوال 3: تمام متدهای insert به جز موارد گفته شده را بنویسید 
+هم چنین متدهای مربوط به لیست پیوندی حلقوی را اضافه کنید.
+class LinkedList:
+    def init(self):
+        self.head = None
+
+    # 1) درج در ابتدا
+    def insert_at_beginning(self, data):
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
+
+    # 2) درج در انتها
+    def insert_at_end(self, data):
+        new_node = Node(data)
+        if not self.head:
+            self.head = new_node
+            return
+        last = self.head
+        while last.next:
+            last = last.next
+        last.next = new_node
+
+    # 3) درج در موقعیت مشخص
+    def insert_at_position(self, data, pos):
+        if pos == 0:
+            self.insert_at_beginning(data)
+            return
+        new_node = Node(data)
+        current = self.head
+        for _ in range(pos - 1):
+            if not current:
+                raise IndexError("موقعیت نامعتبر")
+            current = current.next
+        new_node.next = current.next
+        current.next = new_node
+
+    # 4) درج بعد از یک مقدار مشخص
+    def insert_after(self, target, data):
+        current = self.head
+        while current:
+            if current.data == target:
+                new_node = Node(data)
+                new_node.next = current.next
+                current.next = new_node
+                return
+            current = current.next
+    raise ValueError(f"مقدار {target} یافت نشد")
+
+
+لیست پیوندی حلقوی: 
+class CircularLinkedList:
+    def init(self):
+        self.head = None
+
+    # درج در ابتدا
+    def insert_at_beginning(self, data):
+        new_node = Node(data)
+        if not self.head:
+            self.head = new_node
+            new_node.next = self.head
+            return
+        last = self.head
+        while last.next != self.head:
+            last = last.next
+        new_node.next = self.head
+        last.next = new_node
+        self.head = new_node
+
+    # درج در انتها
+    def insert_at_end(self, data):
+        new_node = Node(data)
+        if not self.head:
+            self.head = new_node
+            new_node.next = self.head
+            return
+        last = self.head
+        while last.next != self.head:
+            last = last.next
+        last.next = new_node
+        new_node.next = self.head
+
+    # درج در موقعیت
+    def insert_at_position(self, data, pos):
+        if pos == 0:
+            self.insert_at_beginning(data)
+            return
+        new_node = Node(data)
+        current = self.head
+        for _ in range(pos - 1):
+            current = current.next
+            if current == self.head:
+                raise IndexError("موقعیت نامعتبر")
+        new_node.next = current.next
+        current.next = new_node
+
+    # درج بعد از مقدار
+    def insert_after(self, target, data):
+        if not self.head:
+            raise ValueError("لیست خالی است")
+        current = self.head
+        while True:
+            if current.data == target:
+                new_node = Node(data)
+                new_node.next = current.next
+                current.next = new_node
+                return
+            current = current.next
+            if current == self.head:
+                break
+        raise ValueError(f"مقدار {target} یافت نشد")
+
+    # نمایش
+    def display(self):
+        if not self.head:
+            print("لیست خالی است")
+            return
+        current = self.head
+        while True:
+            print(current.data, end=" -> ")
+            current = current.next
+            if current == self.head:
+                break
+        print(f"(بازگشت به {self.head.data})")
+
+    # حذف همه
+    def del_all(self):
+        if not self.head:
+            return
+        # شکستن حلقه
+        last = self.head
+        while last.next != self.head:
+            last = last.next
+        last.next = None
+        # حالا مثل لیست خطی آزاد می‌کنیم
+        current = self.head
+        while current:
+            nxt = current.next
+            current.next = None
+            current = nxt
+        self.head = None
+
+
+4:متد dell_all را پیاده سازی کنید
+def del_all(self):
+    """حذف تمام گره‌های لیست پیوندی"""
+    current = self.head
+    while current:
+        nxt = current.next
+        current.next = None
+        current = nxt
+    self.head = None
+
+5:متد های زیر را پیاده سازی کنید 
+class LinkedList:
+    def init(self):
+        self.head = None
+
+    # ---------- display ----------
+    def display(self):
+        if not self.head:
+            print("لیست خالی است")
+            return
+        current = self.head
+        while current:
+            print(current.data, end=" -> ")
+            current = current.next
+        print("None")
+
+    # ---------- del_all ----------
+    def del_all(self):
+        current = self.head
+        while current:
+            nxt = current.next
+            current.next = None
+            current = nxt
+        self.head = None
+
+    # ---------- delete(x) : حذف اولین گره با مقدار x ----------
+    def delete(self, x):
+        if not self.head:
+            return False
+        # اگر سر لیست باید حذف شود
+        if self.head.data == x:
+            self.head = self.head.next
+            return True
+        current = self.head
+        while current.next:
+            if current.next.data == x:
+                current.next = current.next.next
+                return True
+            current = current.next
+        return False
+
+    # ---------- find(x, y) ----------
+    # تفسیر: بررسی می‌کند آیا مقدار x وجود دارد و اگر بله،
+    # مقدار y را در همان گره جایگزین/بازمی‌گرداند.
+    # (بر اساس قرارداد رایج تمرین، y به عنوان مقدار خروجی/جستجو)
+    def find(self, x, y):
+        current = self.head
+        while current:
+            if current.data == x:
+                # اگر y داده شده، جایگزین کن؛ در غیر این صورت پیدا شد
+                if y is not None:
+                    current.data = y
+                return True
+            current = current.next
+        return False
+
+    # ---------- replace ----------
+    # جایگزینی تمام مقادیر old با new
+    def replace(self, old, new):
+        current = self.head
+        count = 0
+        while current:
+            if current.data == old:
+                current.data = new
+                count += 1
+            current = current.next
+        return count  # تعداد جایگزینی‌ها
+
+
+نکته دربارهٔ find(x, y): اگر صورت سوال به‌گونه‌ای است که y اندیس یا مقدار بازگشتی باشد، می‌توان به‌راحتی تغییر داد. نسخهٔ بالا فرض می‌کند y مقدار جایگزین است (رایج در تمرین‌های کلاسی). اگر find فقط باید وجود x را بررسی کند و موقعیتش را برگرداند:
+
+def find(self, x, y=None):
+    """اگر y داده شود، مقدار x را با y جایگزین می‌کند.
+       در هر صورت موقعیت (index) گره را برمی‌گرداند، یا -1."""
+    current = self.head
+    idx = 0
+    while current:
+        if current.data == x:
+            if y is not None:
+                current.data = y
+            return idx
+        current = current.next
+        idx += 1
+    return -1
+
+6:تابعی بنویسید که مراحل حل معماری برج هانوی 8 تایی را نمایش دهد
+def hanoi(n, source, auxiliary, target, move_counter=None):
+    if move_counter is None:
+        move_counter = [0]
+    if n == 1:
+        move_counter[0] += 1
+        print(f"حرکت {move_counter[0]}: دیسک 1 از {source} به {target}")
+        return move_counter[0]
+
+    hanoi(n - 1, source, target, auxiliary, move_counter)
+    move_counter[0] += 1
+    print(f"حرکت {move_counter[0]}: دیسک {n} از {source} به {target}")
+    hanoi(n - 1, auxiliary, source, target, move_counter)
+    return move_counter[0]
+
+
+# اجرا برای ۸ دیسک
+total = hanoi(8, 'A', 'B', 'C')
+print(f"\nتعداد کل حرکات: {total}  (باید برابر 2^8 - 1 = 255 باشد)")
+
+7: کلاس پشته را با تمام متد هایش به صورت پویا باز نویسی کنید
+class Node:
+    def init(self, data):
+        self.data = data
+        self.next = None
+
+
+class Stack:
+    """پشته پویا (Linked Stack)"""
+
+    def init(self):
+        self.top = None
+        self._size = 0
+
+    # بررسی خالی بودن
+    def is_empty(self):
+        return self.top is None
+
+    # اندازه پشته
+    def size(self):
+        return self._size
+
+    # push : افزودن به بالای پشته
+    def push(self, data):
+        new_node = Node(data)
+        new_node.next = self.top
+        self.top = new_node
+        self._size += 1
+
+    # pop : حذف و بازگرداندن عنصر بالا
+    def pop(self):
+        if self.is_empty():
+            raise IndexError("پشته خالی است")
+        node = self.top
+        self.top = self.top.next
+        self._size -= 1
+        return node.data
+
+    # peek / top : مشاهده عنصر بالا بدون حذف
+    def peek(self):
+        if self.is_empty():
+            raise IndexError("پشته خالی است")
+        return self.top.data
+
+    # نمایش محتویات
+    def display(self):
+        if self.is_empty():
+            print("پشته خالی است")
+            return
+        current = self.top
+        print("بالای پشته ->", end=" ")
+        while current:
+            print(current.data, end=" ")
+            current = current.next
+        print("<- پایین")
+
+    # جستجو
+    def search(self, x):
+        current = self.top
+        idx = 0
+        while current:
+            if current.data == x:
+                return idx  # فاصله از بالا
+            current = current.next
+            idx += 1
+        return -1
+
+    # پاک کردن کامل
+    def clear(self):
+        while not self.is_empty():
+            self.pop()
+
+
+# تست
+s = Stack()
+for i in [10, 20, 30, 40]:
+    s.push(i)
+s.display()          # بالای پشته -> 40 30 20 10 <- پایین
+print("pop:", s.pop())   # 40
+print("peek:", s.peek()) # 30
+print("size:", s.size()) # 3
+print("search 10:", s.search(10))  # 2
+s.clear()
+print("خالی؟", s.is_empty())  # True
+
+8:متدهای مربوط به صف حلقوی را اضافه کنید که شامل حالت ارایه ای و حالت پویا باشد
+
+صف حلقوی ارایه ای
+class CircularQueueArray:
+    def init(self, capacity):
+        self.capacity = capacity
+        self.arr = [None] * capacity
+        self.front = -1
+        self.rear = -1
+        self.count = 0
+
+    def is_empty(self):
+        return self.count == 0
+
+    def is_full(self):
+        return self.count == self.capacity
+
+    def enqueue(self, data):
+        if self.is_full():
+            raise OverflowError("صف پر است")
+        if self.is_empty():
+            self.front = 0
+            self.rear = 0
+        else:
+            self.rear = (self.rear + 1) % self.capacity
+        self.arr[self.rear] = data
+        self.count += 1
+
+    def dequeue(self):
+        if self.is_empty():
+            raise IndexError("صف خالی است")
+        data = self.arr[self.front]
+        self.arr[self.front] = None
+        if self.count == 1:
+            self.front = self.rear = -1
+        else:
+            self.front = (self.front + 1) % self.capacity
+        self.count -= 1
+        return data
+
+    def peek(self):
+        if self.is_empty():
+            raise IndexError("صف خالی است")
+        return self.arr[self.front]
+
+    def display(self):
+        if self.is_empty():
+            print("صف خالی است")
+            return
+        i = self.front
+        for _ in range(self.count):
+            print(self.arr[i], end=" ")
+            i = (i + 1) % self.capacity
+        print()
+
+صف حلقوی پویا 
+class Node:
+    def init(self, data):
+        self.data = data
+        self.next = None
+
+
+class CircularQueueLinked:
+    def init(self):
+        self.front = None
+        self.rear = None
+        self._size = 0
+
+    def is_empty(self):
+        return self.front is None
+
+    def size(self):
+        return self._size
+
+    # افزودن به انتهای صف
+    def enqueue(self, data):
+        new_node = Node(data)
+        if self.is_empty():
+            self.front = self.rear = new_node
+            new_node.next = self.front   # حلقه
+        else:
+            new_node.next = self.front   # اشاره به سر
+            self.rear.next = new_node    # اتصال انتهای قبلی
+            self.rear = new_node         # به‌روزرسانی انتها
+        self._size += 1
+
+    # حذف از ابتدای صف
+    def dequeue(self):
+        if self.is_empty():
+            raise IndexError("صف خالی است")
+        data = self.front.data
+        if self.front == self.rear:      # فقط یک عنصر
+            self.front = self.rear = None
+        else:
+            self.front = self.front.next
+            self.rear.next = self.front  # حفظ حلقه
+        self._size -= 1
+        return data
+
+    def peek(self):
+        if self.is_empty():
+            raise IndexError("صف خالی است")
+        return self.front.data
+
+    def display(self):
+        if self.is_empty():
+            print("صف خالی است")
+            return
+        current = self.front
+        while True:
+            print(current.data, end=" ")
+            current = current.next
+            if current == self.front:
+                break
+        print()
+
+    def clear(self):
+        self.front = self.rear = None
+        self._size = 0
+
+
+# تست صف حلقوی پویا
+q = CircularQueueLinked()
+for i in [1, 2, 3, 4, 5]:
+    q.enqueue(i)
+q.display()                 # 1 2 3 4 5
+print("dequeue:", q.dequeue())  # 1
+print("peek:", q.peek())    # 2
+q.enqueue(6)
+q.display()                 # 2 3 4 5 6
+print("size:", q.size())    # 5
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
